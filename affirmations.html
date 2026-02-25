@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Affirmations 🌸</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #EAC7C7, #D5E3E8);
+      color: #333;
+      text-align: center;
+    }
+    header, footer {
+      background: #333;
+      color: #fff;
+      padding: 15px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section { padding: 40px; }
+    /* Mood Selector */
+    select {
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    /* Affirmation Cards */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 60%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      animation: floatIn 1s ease;
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Breathing Exercise */
+    #breathingCircle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #FFD700;
+      margin: 30px auto;
+      animation: breathe 8s infinite;
+    }
+    @keyframes breathe {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+    /* Mirror Mode */
+    #mirrorMode {
+      background: rgba(255,255,255,0.7);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      display: none;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #FFD700;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover { background: #FFA500; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Motivation Hub ✨</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="blog.html">📝 Blog</a></li>
+        <li><a href="mood.html">😊 Mood Quotes</a></li>
+        <li><a href="affirmations.html">🌸 Affirmations</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Daily Affirmations 🌼</h2>
+    <p id="dailyAffirmation">Loading your daily affirmation...</p>
+
+    <!-- Mood Selector -->
+    <h3>Select Your Mood 🎭</h3>
+    <select id="moodSelector">
+      <option value="happy">😊 Happy</option>
+      <option value="sad">😔 Sad</option>
+      <option value="motivated">💪 Motivated</option>
+      <option value="calm">🌸 Calm</option>
+    </select>
+    <div id="affirmationCard" class="card"></div>
+
+    <!-- Breathing Exercise -->
+    <h3>Breathing Exercise 🌬️</h3>
+    <div id="breathingCircle"></div>
+    <p>Inhale... Exhale... Relax 🌿</p>
+
+    <!-- Mirror Mode -->
+    <h3>Mirror Mode 🪞</h3>
+    <button onclick="toggleMirror()">Activate Mirror Mode</button>
+    <div id="mirrorMode">
+      <h3>Look at yourself and repeat:</h3>
+      <p>"I am strong, I am confident, I am enough." 🌟</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>🌼 Speak positivity into existence | Motivation Hub © 2026</p>
+  </footer>
+
+  <script>
+    // Daily Affirmation Generator
+    const dailyAffirmations = [
+      "🌸 I am worthy of love and success.",
+      "🌟 I attract positivity and abundance.",
+      "💪 I am strong, confident, and resilient.",
+      "✨ I radiate joy and kindness.",
+      "🔥 I overcome challenges with courage.",
+      "🌈 I choose peace and happiness.",
+      "🌻 I grow and improve every day.",
+      "🏆 I am proud of who I am.",
+      "💡 My mind is focused and clear.",
+      "🌼 I bring light to those around me."
+    ];
+    const today = new Date().getDate();
+    document.getElementById("dailyAffirmation").textContent = dailyAffirmations[today % dailyAffirmations.length];
+
+    // Mood Selector
+    const moodAffirmations = {
+      happy: "😊 Happiness flows through me effortlessly.",
+      sad: "😔 This feeling is temporary, brighter days are ahead.",
+      motivated: "💪 I have the power to achieve my goals.",
+      calm: "🌸 I am at peace with myself and the world."
+    };
+    const moodSelector = document.getElementById("moodSelector");
+    const affirmationCard = document.getElementById("affirmationCard");
+
+    moodSelector.addEventListener("change", () => {
+      const mood = moodSelector.value;
+      affirmationCard.textContent = moodAffirmations[mood];
+    });
+
+    // Mirror Mode Toggle
+    function toggleMirror() {
+      const mirror = document.getElementById("mirrorMode");
+      mirror.style.display = mirror.style.display === "none" ? "block" : "none";
+    }
+  </script>
+</body>
+</html>

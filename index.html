@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Motivation Hub ✨</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      color: #333;
+      text-align: center;
+    }
+    header, footer {
+      background: #333;
+      color: #fff;
+      padding: 15px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav ul li a:hover { color: #FFD700; }
+    section { padding: 40px; }
+    .quote { font-size: 1.5rem; margin: 20px 0; }
+    img { max-width: 100%; border-radius: 10px; margin-top: 20px; }
+    .controls {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .controls button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #FFD700;
+      cursor: pointer;
+    }
+    .controls button:hover { background: #FFA500; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Motivation Hub ✨</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="blog.html">📝 Blog</a></li>
+        <li><a href="mood.html">😊 Mood Quotes</a></li>
+        <li><a href="affirmations.html">🌸 Affirmations</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Welcome to Your Daily Dose of Inspiration 🌟</h2>
+    <p class="quote">Loading your inspiration...</p>
+    <div class="controls">
+      <button id="prevQuote">⬅️ Previous</button>
+      <button id="toggleQuotes">⏸️ Pause Quotes</button>
+      <button id="nextQuote">➡️ Next</button>
+    </div>
+    <img id="slideshowImage" src="start.jpg" alt="Motivational Image" >
+  </section>
+
+  <footer>
+    <p>✨ Stay inspired every day | Motivation Hub © 2026 ✨</p>
+  </footer>
+
+  <script>
+    const quotes = [
+      "✨ Believe in yourself and all that you are.",
+      "🌟 Every day is a new beginning.",
+      "💪 Push harder than yesterday if you want a different tomorrow.",
+      "🌸 You are capable of amazing things.",
+      "🔥 Don’t stop until you’re proud.",
+      "🌈 Positivity always wins… always.",
+      "🚀 Success comes from consistent effort.",
+      "🌻 Keep your face toward the sunshine.",
+      "🏆 Great things never come from comfort zones.",
+      "💡 Your limitation—it’s only your imagination."
+    ];
+    const images=["start.jpg","success.jpg","mindful.jpg","productivity.jpg"];
+    
+
+    
+
+    const quoteElement = document.querySelector(".quote");
+    const imageElement = document.getElementById("slideshowImage");
+    const toggleBtn = document.getElementById("toggleQuotes");
+    const nextBtn = document.getElementById("nextQuote");
+    const prevBtn = document.getElementById("prevQuote");
+
+    let index = 0;
+    let isPlaying = true;
+    let interval;
+
+    function showSlide() {
+      quoteElement.textContent = quotes[index % quotes.length];
+      imageElement.src = images[index % images.length];
+    }
+
+    function startSlideshow() {
+      interval = setInterval(() => {
+        index = (index + 1) % quotes.length;
+        showSlide();
+      }, 4000);
+    }
+
+    function stopSlideshow() {
+      clearInterval(interval);
+    }
+
+    // Initialize
+    showSlide();
+    startSlideshow();
+
+    // Controls
+    toggleBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        stopSlideshow();
+        toggleBtn.textContent = "▶️ Play Quotes";
+      } else {
+        startSlideshow();
+        toggleBtn.textContent = "⏸️ Pause Quotes";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    nextBtn.addEventListener("click", () => {
+      stopSlideshow();
+      index = (index + 1) % quotes.length;
+      showSlide();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      stopSlideshow();
+      index = (index - 1 + quotes.length) % quotes.length;
+      showSlide();
+    });
+  </script>
+</body>
+</html>
